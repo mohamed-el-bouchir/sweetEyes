@@ -81,11 +81,11 @@ export default function ImageEditor({
     <section className={styles.wrapper} aria-labelledby="editor-heading">
       <div className={styles.headerRow}>
         <h2 id="editor-heading" className={styles.sectionTitle}>
-          1. Fundus Image Preparation
+          1. Préparation de l&apos;image
         </h2>
         {fileName && (
-          <span className={styles.fileMeta} aria-label="Selected file">
-            {fileName} ({rotation} deg)
+          <span className={styles.fileMeta} aria-label="Fichier sélectionné">
+            {fileName} ({rotation}°)
           </span>
         )}
       </div>
@@ -118,8 +118,8 @@ export default function ImageEditor({
             <ImagePlus size={28} />
           </span>
           <p className={styles.dropzoneText}>
-            Select or drag and drop a retinal fundus image (JPEG, PNG, or WebP)
-            to crop, rotate, and grade.
+            Sélectionnez ou déposez une image du fond d&apos;œil (JPEG, PNG ou
+            WebP) pour la recadrer, l&apos;orienter et l&apos;analyser.
           </p>
           <button
             type="button"
@@ -127,7 +127,7 @@ export default function ImageEditor({
             onClick={triggerFilePicker}
           >
             <Upload size={18} aria-hidden="true" />
-            Upload Fundus Image
+            Importer une image du fond d&apos;œil
           </button>
         </div>
       ) : (
@@ -135,7 +135,7 @@ export default function ImageEditor({
           <div
             className={styles.stage}
             role="region"
-            aria-label="Interactive fundus image cropper"
+            aria-label="Éditeur interactif de recadrage du fond d'œil"
           >
             <Cropper
               image={imageSrc}
@@ -151,34 +151,40 @@ export default function ImageEditor({
 
           <div className={styles.controlsGrid}>
             <div className={styles.controlGroup}>
-              <span className={styles.controlLabel}>Rotate (90 deg steps)</span>
+              <span className={styles.controlLabel}>
+                Rotation (pas de 90°)
+              </span>
               <div className={styles.buttonRow}>
                 <button
                   type="button"
                   className={styles.toolButton}
                   onClick={rotateCounterClockwise}
                   disabled={isAnalyzing}
-                  aria-label="Rotate 90 degrees counter-clockwise"
+                  aria-label="Pivoter de 90 degrés dans le sens antihoraire"
                 >
                   <RotateCcw size={16} aria-hidden="true" />
-                  -90 deg
+                  -90°
                 </button>
                 <button
                   type="button"
                   className={styles.toolButton}
                   onClick={rotateClockwise}
                   disabled={isAnalyzing}
-                  aria-label="Rotate 90 degrees clockwise"
+                  aria-label="Pivoter de 90 degrés dans le sens horaire"
                 >
                   <RotateCw size={16} aria-hidden="true" />
-                  +90 deg
+                  +90°
                 </button>
               </div>
             </div>
 
             <div className={styles.controlGroup}>
-              <span className={styles.controlLabel}>Crop Aspect Ratio</span>
-              <div className={styles.buttonRow} role="group" aria-label="Crop aspect ratio">
+              <span className={styles.controlLabel}>Format de recadrage</span>
+              <div
+                className={styles.buttonRow}
+                role="group"
+                aria-label="Format de recadrage"
+              >
                 {ASPECT_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -223,7 +229,7 @@ export default function ImageEditor({
                 disabled={isAnalyzing}
               >
                 <Upload size={16} aria-hidden="true" />
-                Upload Fundus Image
+                Changer d&apos;image
               </button>
               <button
                 type="button"
@@ -232,7 +238,7 @@ export default function ImageEditor({
                 disabled={isAnalyzing}
               >
                 <RefreshCw size={16} aria-hidden="true" />
-                Reset Edits
+                Réinitialiser
               </button>
             </div>
 
@@ -243,7 +249,7 @@ export default function ImageEditor({
               disabled={isAnalyzing}
             >
               <Microscope size={18} aria-hidden="true" />
-              {isAnalyzing ? 'Analyzing...' : 'Analyze'}
+              {isAnalyzing ? 'Analyse en cours...' : 'Analyser'}
             </button>
           </div>
         </>

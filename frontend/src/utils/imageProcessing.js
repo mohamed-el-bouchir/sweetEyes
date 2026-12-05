@@ -1,5 +1,5 @@
 /**
- * Loads an image element from a URL or object URL.
+ * Charge un élément Image depuis une URL ou une object URL.
  * @param {string} url
  * @returns {Promise<HTMLImageElement>}
  */
@@ -8,7 +8,7 @@ function loadImage(url) {
     const image = new Image();
     image.addEventListener('load', () => resolve(image));
     image.addEventListener('error', () =>
-      reject(new Error('Failed to load the selected image for processing.'))
+      reject(new Error("Impossible de charger l'image sélectionnée."))
     );
     image.setAttribute('crossOrigin', 'anonymous');
     image.src = url;
@@ -30,11 +30,11 @@ function getRotatedBoundingBox(width, height, rotation) {
 }
 
 /**
- * Applies rotation and pixel crop coordinates to an image and returns a JPEG Blob.
+ * Applique la rotation et les coordonnées de recadrage en pixels et renvoie un Blob JPEG.
  *
- * @param {string} imageSrc - Source URL (object URL or data URL).
- * @param {{ x: number, y: number, width: number, height: number }} pixelCrop - Crop rectangle in pixels.
- * @param {number} rotation - Rotation in degrees (e.g. 0, 90, 180, 270).
+ * @param {string} imageSrc - URL source.
+ * @param {{ x: number, y: number, width: number, height: number }} pixelCrop - Zone de recadrage en pixels.
+ * @param {number} rotation - Rotation en degrés (0, 90, 180, 270).
  * @returns {Promise<Blob>}
  */
 export async function getCroppedRotatedBlob(
@@ -47,7 +47,7 @@ export async function getCroppedRotatedBlob(
   const ctx = canvas.getContext('2d');
 
   if (!ctx) {
-    throw new Error('Canvas 2D context is unavailable in this browser.');
+    throw new Error('Le contexte Canvas 2D est indisponible dans ce navigateur.');
   }
 
   const rotRad = degreesToRadians(rotation);
@@ -72,7 +72,7 @@ export async function getCroppedRotatedBlob(
   const croppedCtx = croppedCanvas.getContext('2d');
 
   if (!croppedCtx) {
-    throw new Error('Canvas 2D context is unavailable in this browser.');
+    throw new Error('Le contexte Canvas 2D est indisponible dans ce navigateur.');
   }
 
   croppedCanvas.width = cropWidth;
@@ -94,7 +94,7 @@ export async function getCroppedRotatedBlob(
     croppedCanvas.toBlob(
       (blob) => {
         if (!blob) {
-          reject(new Error('Could not export the edited image.'));
+          reject(new Error("Impossible d'exporter l'image modifiée."));
           return;
         }
         resolve(blob);

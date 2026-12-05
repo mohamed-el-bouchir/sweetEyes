@@ -6,7 +6,7 @@ export default function Layout({ children }) {
   return (
     <div className={styles.shell}>
       <a href="#main-content" className="skip-link visually-hidden">
-        Skip to main content
+        Aller au contenu principal
       </a>
 
       <header className={styles.header}>
@@ -35,7 +35,7 @@ export default function Layout({ children }) {
             <span>Sweet Eyes</span>
           </Link>
 
-          <nav aria-label="Primary">
+          <nav aria-label="Navigation principale">
             <ul className={styles.navList}>
               <li>
                 <NavLink
@@ -45,7 +45,7 @@ export default function Layout({ children }) {
                     `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                   }
                 >
-                  Overview
+                  Présentation
                 </NavLink>
               </li>
               <li>
@@ -55,7 +55,7 @@ export default function Layout({ children }) {
                     `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                   }
                 >
-                  Analyze Image
+                  Analyser une image
                 </NavLink>
               </li>
             </ul>
@@ -72,7 +72,9 @@ export default function Layout({ children }) {
           Sweet Eyes | {MODEL_INFO.name} ({MODEL_INFO.inputShape},{' '}
           {MODEL_INFO.dataset})
         </span>
-        <span>Research prototype. Not validated for clinical diagnosis.</span>
+        <span>
+          Prototype de recherche. Non validé pour le diagnostic clinique.
+        </span>
       </footer>
     </div>
   );

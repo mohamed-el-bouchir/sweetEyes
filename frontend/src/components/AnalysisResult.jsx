@@ -43,13 +43,15 @@ export default function AnalysisResult({ isLoading, error, result }) {
   return (
     <section className={styles.card} aria-labelledby="results-heading">
       <h2 id="results-heading" className={styles.sectionTitle}>
-        2. Assessment Result
+        2. Résultat de l&apos;évaluation
       </h2>
 
       {isLoading && (
         <div className={styles.loadingBox} role="status" aria-live="polite">
           <span className={styles.spinner} aria-hidden="true" />
-          <span>Sending processed fundus image to EfficientNet-B0...</span>
+          <span>
+            Envoi de l&apos;image préparée vers le modèle EfficientNet-B0...
+          </span>
         </div>
       )}
 
@@ -57,7 +59,7 @@ export default function AnalysisResult({ isLoading, error, result }) {
         <div className={styles.errorBox} role="alert">
           <AlertCircle size={20} className={styles.errorIcon} aria-hidden="true" />
           <div>
-            <p className={styles.errorTitle}>Analysis Unavailable</p>
+            <p className={styles.errorTitle}>Analyse indisponible</p>
             <p>{error}</p>
           </div>
         </div>
@@ -70,7 +72,7 @@ export default function AnalysisResult({ isLoading, error, result }) {
           }`}
           role="region"
           aria-live="polite"
-          aria-label="Prediction result"
+          aria-label="Résultat de la prédiction"
         >
           <div className={styles.gradeHeader}>
             <span className={styles.gradeBadge}>
@@ -80,14 +82,14 @@ export default function AnalysisResult({ isLoading, error, result }) {
               </span>
             </span>
             <span className={styles.confidencePill}>
-              Confidence: {confidencePct.toFixed(1)}%
+              Confiance : {confidencePct.toFixed(1)} %
             </span>
           </div>
 
           <div
             className={styles.progressTrack}
             role="progressbar"
-            aria-label="Model confidence"
+            aria-label="Indice de confiance du modèle"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(confidencePct)}
@@ -106,10 +108,10 @@ export default function AnalysisResult({ isLoading, error, result }) {
         <div className={styles.errorBox} role="alert">
           <AlertCircle size={20} className={styles.errorIcon} aria-hidden="true" />
           <div>
-            <p className={styles.errorTitle}>Unexpected Grade Value</p>
+            <p className={styles.errorTitle}>Stade inattendu</p>
             <p>
-              Received grade &ldquo;{String(result.grade)}&rdquo;, expected a
-              value between 0 and 4.
+              Valeur reçue : &laquo; {String(result.grade)} &raquo; (attendu :
+              un entier entre 0 et 4).
             </p>
           </div>
         </div>
@@ -117,9 +119,9 @@ export default function AnalysisResult({ isLoading, error, result }) {
 
       {!isLoading && !error && !result && (
         <p className={styles.placeholder}>
-          Upload and prepare a retinal fundus image above, then click{' '}
-          <strong>Analyze</strong> to view the predicted diabetic retinopathy
-          grade (0 to 4) and confidence score.
+          Importez et préparez une image du fond d&apos;œil ci-dessus, puis
+          cliquez sur <strong>Analyser</strong> pour afficher le stade de
+          rétinopathie diabétique prédit (0 à 4) et son indice de confiance.
         </p>
       )}
     </section>

@@ -1,83 +1,90 @@
 # Sweet Eyes
 
-Sweet Eyes is a React-based web interface for a medical-imaging application designed to help clinicians and researchers assess diabetic retinopathy (DR) from retinal fundus photographs using a pre-trained **EfficientNet-B0** 5-class severity grading model.
+**Sweet Eyes** est une application d'imagerie médicale dédiée au dépistage et à l'évaluation de la rétinopathie diabétique à partir de photographies du fond d'œil, s'appuyant sur un modèle de classification **EfficientNet-B0** à 5 stades de sévérité.
 
-> **Status Notice:** The FastAPI inference backend is currently **pending implementation**. The frontend is configured to target the placeholder endpoint `http://localhost:8000/predict` via `REACT_APP_API_URL`.
+> **État du projet :** Le module `frontend/` (application web React) est opérationnel. Le service d'inférence **FastAPI** et les composants backend seront intégrés prochainement dans ce dépôt ; en attendant, l'application pointe vers l'endpoint configurable `http://localhost:8000/predict`.
 
-> **Clinical Disclaimer:** Sweet Eyes and its underlying EfficientNet-B0 model are intended for research and educational decision-support only and are **not validated for clinical diagnosis**. All predictions must be reviewed by a qualified ophthalmologist or healthcare professional.
+> **Avertissement clinique :** Sweet Eyes et son modèle EfficientNet-B0 sont conçus à des fins de recherche et d'aide à la décision. Ils ne sont **pas validés pour le diagnostic clinique** et ne remplacent en aucun cas l'avis d'un ophtalmologue ou d'un professionnel de santé qualifié.
 
-## Features
+## Architecture du dépôt
 
-- **Landing Page (`/`)**: Friendly overview of Sweet Eyes, brief explanation of diabetic retinopathy, 5-class grading scale reference, usage steps, and a "Get Started" navigation button.
-- **Image Import & Editing (`/analyze`)**:
-  - Upload retinal fundus images (`image/*`) via file picker or drag-and-drop.
-  - Interactive rectangular crop (`react-easy-crop`) with zoom and aspect-ratio controls (`1:1`, `4:3`, `16:9`).
-  - 90-degree clockwise and counter-clockwise rotation controls.
-  - Client-side canvas processing to export the edited image as a JPEG `Blob`/`File` before upload.
-- **API Integration Stub & Results**:
-  - Sends `multipart/form-data` (field `image`) via `POST` to `${REACT_APP_API_URL}/predict`.
-  - Displays an accessible loading spinner, friendly error states, and severity-mapped results (Grades 0 to 4 with clinical descriptions and confidence percentage).
+```text
+sweetEyes/
+├── frontend/          # Application web React (Vite)
+└── README.md
+```
 
-## Model Specifications
+## Fonctionnalités principales
 
-| Property | Value |
+- **Page d'accueil (`/`)** : Présentation de Sweet Eyes, explication de la rétinopathie diabétique, échelle de sévérité en 5 stades, guide d'utilisation et spécifications du modèle.
+- **Import et préparation d'image (`/analyze`)** :
+  - Import d'images du fond d'œil (`image/*`) via sélecteur de fichiers ou glisser-déposer.
+  - Recadrage rectangulaire interactif (`react-easy-crop`) avec contrôle du zoom et du format (`1:1`, `4:3`, `16:9`).
+  - Rotation par pas de 90° (horaire et antihoraire).
+  - Exportation côté client via `<canvas>` en `Blob`/`File` JPEG avant l'envoi.
+- **Intégration API et affichage des résultats** :
+  - Envoi `POST` en `multipart/form-data` (champ `image`) vers `${REACT_APP_API_URL}/predict`.
+  - Indicateur de chargement, gestion des erreurs réseau/API et affichage du stade prédit (0 à 4) avec sa signification clinique et son score de confiance en pourcentage.
+
+## Spécifications du modèle
+
+| Paramètre | Valeur |
 | :--- | :--- |
 | Architecture | EfficientNet-B0 |
-| Input Shape | `224 x 224 x 3` RGB |
-| Output | 5-class softmax (Grades 0 to 4) |
-| Training Dataset | APTOS-2019 Blindness Detection |
+| Tenseur d'entrée | `224 x 224 x 3` RVB |
+| Sortie | Softmax 5 classes (Stades 0 à 4) |
+| Jeu d'entraînement | APTOS-2019 Blindness Detection |
 
-### Severity Grading Scale
+### Échelle de sévérité clinique
 
-| Grade | Label | Clinical Description |
+| Stade | Libellé | Description clinique |
 | :--- | :--- | :--- |
-| `0` | No DR | No apparent retinopathy |
-| `1` | Mild | Mild non-proliferative diabetic retinopathy |
-| `2` | Moderate | Moderate non-proliferative diabetic retinopathy |
-| `3` | Severe | Severe non-proliferative diabetic retinopathy |
-| `4` | Proliferative | Proliferative diabetic retinopathy |
+| `0` | Aucune RD | Aucune rétinopathie apparente |
+| `1` | Légère | Rétinopathie diabétique non proliférante légère |
+| `2` | Modérée | Rétinopathie diabétique non proliférante modérée |
+| `3` | Sévère | Rétinopathie diabétique non proliférante sévère |
+| `4` | Proliférante | Rétinopathie diabétique proliférante |
 
-## Getting Started
+## Installation et lancement (Frontend)
 
-### Prerequisites
+### Prérequis
 
 - Node.js >= 18
 - npm >= 9
 
-### Installation
+### Étapes
 
 ```bash
+cd frontend
 npm install
 ```
 
 ### Configuration
 
-Copy `.env.example` to `.env` (already included for local development) and set `REACT_APP_API_URL` to your FastAPI server URL:
+La configuration de l'endpoint est centralisée dans `frontend/src/config/api.js` et lit la variable d'environnement `REACT_APP_API_URL` (définie dans `frontend/.env` à partir de `frontend/.env.example`) :
 
 ```env
 REACT_APP_API_URL=http://localhost:8000
 ```
 
-Centralized endpoint configuration lives in `src/config/api.js`, allowing the backend URL to be swapped without modifying UI components.
-
-### Development & Build
+### Commandes
 
 ```bash
-# Start local development server
+# Démarrer le serveur de développement
 npm run dev
 
-# Run ESLint
+# Vérifier le code avec ESLint
 npm run lint
 
-# Build for production
+# Générer le build de production
 npm run build
 ```
 
-## Expected FastAPI Contract
+## Contrat API FastAPI attendu
 
-- **Endpoint**: `POST /predict`
-- **Request**: `multipart/form-data` with file field `image`
-- **Response (`200 OK`)**:
+- **Endpoint** : `POST /predict`
+- **Requête** : `multipart/form-data` avec le champ fichier `image`
+- **Réponse (`200 OK`)** :
 
 ```json
 {

@@ -1,11 +1,11 @@
 import { ENDPOINTS } from '../config/api';
 
 /**
- * Sends a processed fundus image to the FastAPI /predict endpoint.
- * Expects JSON response: { grade: number, confidence: number }
+ * Envoie une image du fond d'œil préparée vers l'endpoint FastAPI /predict.
+ * Réponse JSON attendue : { grade: number, confidence: number }
  *
- * @param {Blob|File} imageBlob - Cropped and rotated image ready for inference.
- * @param {string} [filename='fundus-processed.jpg'] - Filename for multipart upload.
+ * @param {Blob|File} imageBlob - Image recadrée et orientée prête pour l'inférence.
+ * @param {string} [filename='fundus-processed.jpg'] - Nom du fichier pour l'envoi multipart.
  * @returns {Promise<{ grade: number, confidence: number }>}
  */
 export async function predictRetinopathy(
@@ -13,7 +13,9 @@ export async function predictRetinopathy(
   filename = 'fundus-processed.jpg'
 ) {
   if (!imageBlob) {
-    throw new Error('Please select and prepare a fundus image before analyzing.');
+    throw new Error(
+      "Veuillez sélectionner et préparer une image du fond d'œil avant de lancer l'analyse."
+    );
   }
 
   const formData = new FormData();
@@ -34,7 +36,7 @@ export async function predictRetinopathy(
     });
   } catch {
     throw new Error(
-      `Unable to reach the analysis service at ${ENDPOINTS.PREDICT}. Please ensure the FastAPI backend is running.`
+      `Impossible de joindre le service d'analyse à l'adresse ${ENDPOINTS.PREDICT}. Veuillez vérifier que le backend FastAPI est démarré.`
     );
   }
 
@@ -44,12 +46,12 @@ export async function predictRetinopathy(
       const errorBody = await response.json();
       detail = errorBody?.detail || errorBody?.message || '';
     } catch {
-      // Ignore non-JSON error body
+      // Ignorer un corps de réponse non JSON
     }
     throw new Error(
       detail
-        ? `Analysis failed (${response.status}): ${detail}`
-        : `Analysis service returned an error (HTTP ${response.status}).`
+        ? `Échec de l'analyse (${response.status}) : ${detail}`
+        : `Le service d'analyse a renvoyé une erreur (HTTP ${response.status}).`
     );
   }
 
@@ -60,7 +62,7 @@ export async function predictRetinopathy(
     typeof data?.confidence !== 'number'
   ) {
     throw new Error(
-      'Unexpected response format from the analysis service. Expected { grade, confidence }.'
+      "Format de réponse inattendu du service d'analyse. Attendu : { grade, confidence }."
     );
   }
 

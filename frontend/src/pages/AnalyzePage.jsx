@@ -23,7 +23,7 @@ export default function AnalyzePage() {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    document.title = 'Analyze Image | Sweet Eyes';
+    document.title = 'Analyser une image | Sweet Eyes';
   }, []);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function AnalyzePage() {
   const handleFileSelected = (file) => {
     if (!file.type || !file.type.startsWith('image/')) {
       setFileError(
-        'Invalid file type. Please select an image file (JPEG, PNG, or WebP).'
+        'Format de fichier invalide. Veuillez sélectionner une image (JPEG, PNG ou WebP).'
       );
       return;
     }
@@ -73,7 +73,9 @@ export default function AnalyzePage() {
 
   const handleAnalyze = async () => {
     if (!imageSrc || !croppedAreaPixels) {
-      setAnalysisError('Please upload an image and wait for it to load.');
+      setAnalysisError(
+        "Veuillez importer une image et attendre la fin de son chargement."
+      );
       return;
     }
 
@@ -96,7 +98,7 @@ export default function AnalyzePage() {
       setAnalysisError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred during analysis.'
+          : "Une erreur inattendue est survenue lors de l'analyse."
       );
     } finally {
       setIsAnalyzing(false);
@@ -106,13 +108,14 @@ export default function AnalyzePage() {
   return (
     <div className={styles.page}>
       <header className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>Fundus Image Analysis</h1>
+        <h1 className={styles.pageTitle}>Analyse du fond d&apos;œil</h1>
         <p className={styles.pageSubtitle}>
-          Upload a retinal fundus photograph, crop and orient the region of
-          interest, and submit it for 5-class diabetic retinopathy grading.
+          Importez une photographie rétinienne, recadrez et orientez la zone
+          d&apos;intérêt, puis soumettez-la pour obtenir une classification en 5
+          stades de sévérité.
         </p>
         <p className={styles.endpointNote}>
-          Configured endpoint:{' '}
+          Endpoint configuré :{' '}
           <code className={styles.code}>{ENDPOINTS.PREDICT}</code>
         </p>
       </header>

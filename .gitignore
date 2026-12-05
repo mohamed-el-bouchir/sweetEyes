@@ -21,3 +21,10 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+# Pretrained AI model artifacts
+/backend/models/*.keras
+/backend/models/*.h5
+/backend/models/*.pth
+/backend/models/*.pt
+/backend/models/*.onnx
+/backend/models/*.part

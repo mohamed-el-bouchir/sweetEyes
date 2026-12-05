@@ -128,14 +128,14 @@
   padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
   border: 1px solid currentColor;
-  background-color: rgb(255 255 255 / 0.85);
+  background-color: rgb(46 52 64 / 0.75);
 }
 
 .progressTrack {
   inline-size: 100%;
   block-size: 0.625rem;
   border-radius: var(--radius-full);
-  background-color: rgb(15 23 42 / 0.12);
+  background-color: rgb(46 52 64 / 0.6);
   overflow: hidden;
 }
 

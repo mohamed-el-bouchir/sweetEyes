@@ -124,12 +124,14 @@
 
 .confidencePill {
   font-family: var(--font-mono);
-  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
   font-weight: 600;
   padding-block: var(--space-1);
   padding-inline: var(--space-3);
-  border-radius: var(--radius-full);
-  background-color: rgb(255 255 255 / 0.75);
+  border-radius: var(--radius-sm);
+  border: 1px solid currentColor;
+  background-color: rgb(255 255 255 / 0.85);
 }
 
 .progressTrack {

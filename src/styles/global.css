@@ -37,10 +37,18 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--color-text-primary);
     background-color: var(--color-bg-page);
     min-block-size: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
   }
 
   a {

@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Cpu,
   ListChecks,
-  ScanEye,
 } from 'lucide-react';
 import DisclaimerBanner from '../components/DisclaimerBanner';
 import { MODEL_INFO } from '../config/api';
@@ -20,10 +19,7 @@ export default function LandingPage() {
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-heading">
-        <span className={styles.badge}>
-          <ScanEye size={16} aria-hidden="true" />
-          Retinal Screening Support
-        </span>
+        <span className={styles.badge}>Ophthalmology Decision Support</span>
 
         <h1 id="hero-heading" className={styles.heroTitle}>
           Diabetic Retinopathy Assessment with Sweet Eyes

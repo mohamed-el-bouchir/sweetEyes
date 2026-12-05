@@ -2,10 +2,10 @@ import { useId, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import {
   ImagePlus,
+  Microscope,
   RefreshCw,
   RotateCcw,
   RotateCw,
-  Sparkles,
   Upload,
 } from 'lucide-react';
 import styles from './ImageEditor.module.css';
@@ -242,7 +242,7 @@ export default function ImageEditor({
               onClick={onAnalyze}
               disabled={isAnalyzing}
             >
-              <Sparkles size={18} aria-hidden="true" />
+              <Microscope size={18} aria-hidden="true" />
               {isAnalyzing ? 'Analyzing...' : 'Analyze'}
             </button>
           </div>

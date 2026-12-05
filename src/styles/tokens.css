@@ -1,87 +1,61 @@
 :root {
   color-scheme: dark;
 
-  /* Nord Palette: Polar Night */
-  --nord0: #2e3440;
-  --nord1: #3b4252;
-  --nord2: #434c5e;
-  --nord3: #4c566a;
+  /* AMOLED Dark Palette */
+  --color-bg-page: #000000;
+  --color-bg-surface: #0a0a0c;
+  --color-bg-warm: #0d0d10;
+  --color-bg-subtle: #16161a;
+  --color-bg-stage: #000000;
+  --color-bg-stage-elevated: #18181b;
 
-  /* Nord Palette: Snow Storm */
-  --nord4: #d8dee9;
-  --nord5: #e5e9f0;
-  --nord6: #eceff4;
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #d4d4d8;
+  --color-text-muted: #a1a1aa;
+  --color-text-inverse: #000000;
 
-  /* Nord Palette: Frost */
-  --nord7: #8fbcbb;
-  --nord8: #88c0d0;
-  --nord9: #81a1c1;
-  --nord10: #5e81ac;
+  --color-brand: #38bdf8;
+  --color-brand-hover: #7dd3fc;
+  --color-brand-soft: rgb(56 189 248 / 0.14);
+  --color-brand-text: #7dd3fc;
 
-  /* Nord Palette: Aurora */
-  --nord11: #bf616a;
-  --nord12: #d08770;
-  --nord13: #ebcb8b;
-  --nord14: #a3be8c;
-  --nord15: #b48ead;
+  --color-accent: #fb923c;
+  --color-border: #1f1f24;
+  --color-border-warm: #27272a;
+  --color-border-strong: #3f3f46;
 
-  /* Semantic Tokens */
-  --color-bg-page: var(--nord0);
-  --color-bg-surface: var(--nord1);
-  --color-bg-warm: var(--nord1);
-  --color-bg-subtle: var(--nord2);
-  --color-bg-stage: #1f242d;
-  --color-bg-stage-elevated: var(--nord2);
+  /* Severity colors */
+  --color-severity-none-bg: rgb(52 211 153 / 0.1);
+  --color-severity-none-border: rgb(52 211 153 / 0.35);
+  --color-severity-none-text: #6ee7b7;
+  --color-severity-none-dot: #34d399;
 
-  --color-text-primary: var(--nord6);
-  --color-text-secondary: var(--nord4);
-  --color-text-muted: #9aa5b8;
-  --color-text-inverse: var(--nord0);
+  --color-severity-low-bg: rgb(56 189 248 / 0.1);
+  --color-severity-low-border: rgb(56 189 248 / 0.35);
+  --color-severity-low-text: #7dd3fc;
+  --color-severity-low-dot: #38bdf8;
 
-  --color-brand: var(--nord8);
-  --color-brand-hover: var(--nord7);
-  --color-brand-soft: rgb(136 192 208 / 0.14);
-  --color-brand-text: var(--nord8);
+  --color-severity-moderate-bg: rgb(251 191 36 / 0.1);
+  --color-severity-moderate-border: rgb(251 191 36 / 0.35);
+  --color-severity-moderate-text: #fcd34d;
+  --color-severity-moderate-dot: #fbbf24;
 
-  --color-accent: var(--nord12);
-  --color-accent-purple: var(--nord15);
+  --color-severity-high-bg: rgb(251 146 60 / 0.12);
+  --color-severity-high-border: rgb(251 146 60 / 0.4);
+  --color-severity-high-text: #fdba74;
+  --color-severity-high-dot: #fb923c;
 
-  --color-border: var(--nord2);
-  --color-border-warm: var(--nord3);
-  --color-border-strong: var(--nord3);
+  --color-severity-critical-bg: rgb(248 113 113 / 0.12);
+  --color-severity-critical-border: rgb(248 113 113 / 0.4);
+  --color-severity-critical-text: #fca5a5;
+  --color-severity-critical-dot: #f87171;
 
-  /* Severity colors (Nord Aurora) */
-  --color-severity-none-bg: rgb(163 190 140 / 0.12);
-  --color-severity-none-border: rgb(163 190 140 / 0.4);
-  --color-severity-none-text: var(--nord14);
-  --color-severity-none-dot: var(--nord14);
-
-  --color-severity-low-bg: rgb(136 192 208 / 0.12);
-  --color-severity-low-border: rgb(136 192 208 / 0.4);
-  --color-severity-low-text: var(--nord8);
-  --color-severity-low-dot: var(--nord8);
-
-  --color-severity-moderate-bg: rgb(235 203 139 / 0.12);
-  --color-severity-moderate-border: rgb(235 203 139 / 0.4);
-  --color-severity-moderate-text: var(--nord13);
-  --color-severity-moderate-dot: var(--nord13);
-
-  --color-severity-high-bg: rgb(208 135 112 / 0.14);
-  --color-severity-high-border: rgb(208 135 112 / 0.45);
-  --color-severity-high-text: var(--nord12);
-  --color-severity-high-dot: var(--nord12);
-
-  --color-severity-critical-bg: rgb(191 97 106 / 0.15);
-  --color-severity-critical-border: rgb(191 97 106 / 0.5);
-  --color-severity-critical-text: #e0868f;
-  --color-severity-critical-dot: var(--nord11);
-
-  --color-error-bg: rgb(191 97 106 / 0.14);
-  --color-error-border: rgb(191 97 106 / 0.5);
-  --color-error-text: #eba0a8;
+  --color-error-bg: rgb(248 113 113 / 0.12);
+  --color-error-border: rgb(248 113 113 / 0.4);
+  --color-error-text: #fca5a5;
 
   /* Focus ring */
-  --color-focus-ring: var(--nord8);
+  --color-focus-ring: #38bdf8;
 
   /* Typography */
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -107,6 +81,6 @@
   --radius-full: 9999px;
 
   /* Layout */
-  --container-max: 64rem;
+  --container-max: 68rem;
   --touch-target-min: 2.75rem;
 }

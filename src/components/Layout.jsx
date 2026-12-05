@@ -1,4 +1,4 @@
-import { Eye, LayoutDashboard, ScanLine } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { MODEL_INFO } from '../config/api';
 import styles from './Layout.module.css';
@@ -10,8 +10,8 @@ export default function Layout({ children }) {
         Skip to main content
       </a>
 
-      <aside className={styles.sidebar} aria-label="Workspace navigation">
-        <div className={styles.sidebarTop}>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
           <Link to="/" className={styles.brand}>
             <span className={styles.brandIcon} aria-hidden="true">
               <Eye size={18} />
@@ -29,8 +29,7 @@ export default function Layout({ children }) {
                     `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                   }
                 >
-                  <LayoutDashboard size={17} aria-hidden="true" />
-                  <span>Overview</span>
+                  Overview
                 </NavLink>
               </li>
               <li>
@@ -40,31 +39,25 @@ export default function Layout({ children }) {
                     `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                   }
                 >
-                  <ScanLine size={17} aria-hidden="true" />
-                  <span>Analyze Image</span>
+                  Analyze Image
                 </NavLink>
               </li>
             </ul>
           </nav>
         </div>
+      </header>
 
-        <div className={styles.sidebarMeta}>
-          <span className={styles.sidebarMetaTitle}>{MODEL_INFO.name}</span>
-          <span>{MODEL_INFO.inputShape}</span>
-          <span>{MODEL_INFO.dataset}</span>
-        </div>
-      </aside>
+      <main id="main-content" className={styles.main}>
+        {children}
+      </main>
 
-      <div className={styles.contentColumn}>
-        <main id="main-content" className={styles.main}>
-          {children}
-        </main>
-
-        <footer className={styles.footer}>
-          <span>Sweet Eyes Retinal Screening Interface</span>
-          <span>Research prototype. Not validated for clinical diagnosis.</span>
-        </footer>
-      </div>
+      <footer className={styles.footer}>
+        <span>
+          Sweet Eyes | {MODEL_INFO.name} ({MODEL_INFO.inputShape},{' '}
+          {MODEL_INFO.dataset})
+        </span>
+        <span>Research prototype. Not validated for clinical diagnosis.</span>
+      </footer>
     </div>
   );
 }

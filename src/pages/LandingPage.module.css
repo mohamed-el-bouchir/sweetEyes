@@ -27,7 +27,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--nord7);
+  color: var(--color-brand);
 }
 
 .heroTitle {
@@ -182,7 +182,7 @@
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.875rem;
-  color: var(--nord12);
+  color: var(--color-accent);
 }
 
 .stepBody {

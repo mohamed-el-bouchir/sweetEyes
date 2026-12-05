@@ -1,9 +1,6 @@
 .wrapper {
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
@@ -29,9 +26,9 @@
 }
 
 .dropzone {
-  border: 2px dashed var(--color-border-strong);
+  border: 1.5px dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
-  background-color: var(--color-bg-page);
+  background-color: var(--color-bg-warm);
   padding: var(--space-10) var(--space-6);
   text-align: center;
   display: flex;

@@ -1,6 +1,10 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
+
 from app.services.image_service import validate_image
+from app.services.prediction_service import PredictionService
+from app.schemas.prediction import PredictionResponse
 
 app = FastAPI(
     title="SweetEyes API",
@@ -17,20 +21,26 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+prediction_service = PredictionService()
+
+
+def get_prediction_service() -> PredictionService:
+    return prediction_service
+
 
 @app.get("/")
 def root():
     return {"message": "SweetEyes API is running"}
 
 
-@app.post("/predict")
-async def predict(image: UploadFile = File(...)):
-
+@app.post("/predict", response_model=PredictionResponse)
+async def predict(
+    image: UploadFile = File(...),
+    service: PredictionService = Depends(get_prediction_service)
+):
     validated_image = await validate_image(image)
 
-    return {
-        "message": "Image successfully validated",
-        "width": validated_image.width,
-        "height": validated_image.height,
-        "mode": validated_image.mode
-    }
+    return await run_in_threadpool(
+        service.predict,
+        validated_image
+    )

@@ -2,7 +2,7 @@
 
 **Sweet Eyes** est une application d'imagerie médicale dédiée au dépistage et à l'évaluation de la rétinopathie diabétique à partir de photographies du fond d'œil, s'appuyant sur un modèle de classification **EfficientNet-B0** à 5 stades de sévérité.
 
-> **État du projet :** Le module `frontend/` (application web React) est opérationnel. Le service d'inférence **FastAPI** et les composants backend seront intégrés prochainement dans ce dépôt ; en attendant, l'application pointe vers l'endpoint configurable `http://localhost:8000/predict`.
+> **État du projet :** Les modules `frontend/` (application web React/Vite) et `backend/` (API FastAPI avec validation d'images, CORS et tests automatisés) sont présents dans ce dépôt. L'intégration du modèle d'inférence **EfficientNet-B0** est en cours.
 
 > **Avertissement clinique :** Sweet Eyes et son modèle EfficientNet-B0 sont conçus à des fins de recherche et d'aide à la décision. Ils ne sont **pas validés pour le diagnostic clinique** et ne remplacent en aucun cas l'avis d'un ophtalmologue ou d'un professionnel de santé qualifié.
 
@@ -10,7 +10,15 @@
 
 ```text
 sweetEyes/
+├── backend/           # API FastAPI (validation d'images, prédiction, tests pytest)
+│   ├── app/
+│   └── tests/
 ├── frontend/          # Application web React (Vite)
+├── docs/              # Documentation technique (contrat d'API) et Scrum
+│   ├── api_contract.md
+│   └── scrum/
+│       └── definition-of-done.md
+├── .gitignore
 └── README.md
 ```
 
@@ -45,21 +53,65 @@ sweetEyes/
 | `3` | Sévère | Rétinopathie diabétique non proliférante sévère |
 | `4` | Proliférante | Rétinopathie diabétique proliférante |
 
-## Installation et lancement (Frontend)
+## Installation et lancement
 
-### Prérequis
+### 1. Backend (FastAPI)
+
+#### Prérequis
+
+- Python >= 3.10
+
+#### Étapes
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activer l'environnement virtuel :
+
+```powershell
+# Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Installer les dépendances et démarrer le serveur :
+
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+- API : `http://localhost:8000`
+- Documentation interactive (Swagger UI) : `http://localhost:8000/docs`
+
+#### Lancer les tests backend
+
+```bash
+cd backend
+python -m pytest -v
+```
+
+### 2. Frontend (React / Vite)
+
+#### Prérequis
 
 - Node.js >= 18
 - npm >= 9
 
-### Étapes
+#### Étapes
 
 ```bash
 cd frontend
 npm install
 ```
 
-### Configuration
+#### Configuration
 
 La configuration de l'endpoint est centralisée dans `frontend/src/config/api.js` et lit la variable d'environnement `REACT_APP_API_URL` (définie dans `frontend/.env` à partir de `frontend/.env.example`) :
 
@@ -67,10 +119,10 @@ La configuration de l'endpoint est centralisée dans `frontend/src/config/api.js
 REACT_APP_API_URL=http://localhost:8000
 ```
 
-### Commandes
+#### Commandes
 
 ```bash
-# Démarrer le serveur de développement
+# Démarrer le serveur de développement (http://localhost:5173)
 npm run dev
 
 # Vérifier le code avec ESLint
@@ -80,7 +132,13 @@ npm run lint
 npm run build
 ```
 
-## Contrat API FastAPI attendu
+## Documentation complémentaire
+
+- **Contrat d'API (Frontend ↔ Backend)** : voir [`docs/api_contract.md`](docs/api_contract.md)
+- **Definition of Done (Scrum)** : voir [`docs/scrum/definition-of-done.md`](docs/scrum/definition-of-done.md)
+- **Détails backend** : voir [`backend/README.md`](backend/README.md)
+
+## Contrat API FastAPI attendu (résumé)
 
 - **Endpoint** : `POST /predict`
 - **Requête** : `multipart/form-data` avec le champ fichier `image`

@@ -34,21 +34,22 @@ def load_model():
     )
 
 
-def preprocess_image(image_path):
+def preprocess_image(image_source):
+    if isinstance(image_source, Image.Image):
+        image = image_source.convert("RGB")
+    else:
+        with Image.open(image_source) as img:
+            image = img.convert("RGB")
 
-    with Image.open(image_path) as image:
+    image = image.resize(
+        (224, 224),
+        Image.Resampling.BILINEAR
+    )
 
-        image = image.convert("RGB")
-
-        image = image.resize(
-            (224, 224),
-            Image.Resampling.BILINEAR
-        )
-
-        image_array = np.array(
-            image,
-            dtype=np.float32
-        )
+    image_array = np.array(
+        image,
+        dtype=np.float32
+    )
 
     image_array = preprocess_input(image_array)
 

@@ -41,4 +41,4 @@ __pycache__/
 .coverage
 htmlcov/
 *.egg-info/
-.mypy_cache/
+.mypy_cache/.venv-old/

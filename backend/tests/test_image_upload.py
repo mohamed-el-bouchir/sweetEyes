@@ -1,12 +1,44 @@
+import pytest
+
 from fastapi.testclient import TestClient
-from app.main import app
 from PIL import Image
 from io import BytesIO
+
+from app.main import app, get_prediction_service
+from app.models.base_model import BaseModel
+from app.schemas.prediction import PredictionResponse
+from app.services.prediction_service import PredictionService
+
 
 client = TestClient(app)
 
 
-def test_valid_image():
+class MockModel(BaseModel):
+
+    def predict(self, image: Image.Image) -> PredictionResponse:
+
+        assert image.mode == "RGB"
+        assert image.size == (224, 224)
+
+        return PredictionResponse(
+            grade=2,
+            confidence=0.95
+        )
+
+
+@pytest.fixture
+def mock_prediction_service():
+
+    app.dependency_overrides[get_prediction_service] = (
+        lambda: PredictionService(MockModel())
+    )
+
+    yield
+
+    app.dependency_overrides.pop(get_prediction_service, None)
+
+
+def test_valid_image(mock_prediction_service):
 
     image = Image.new("RGB", (224, 224))
 
@@ -22,19 +54,20 @@ def test_valid_image():
     )
 
     assert response.status_code == 200
-    assert response.json()["width"] == 224
-    assert response.json()["height"] == 224
-    assert response.json()["mode"] == "RGB"
+    assert response.json()["grade"] == 2
+    assert response.json()["confidence"] == 0.95
 
 
 def test_fake_image():
 
-    fake_image = b"This is not a real image"
-
     response = client.post(
         "/predict",
         files={
-            "image": ("fake.jpg", fake_image, "image/jpeg")
+            "image": (
+                "fake.jpg",
+                b"This is not a real image",
+                "image/jpeg"
+            )
         }
     )
 
@@ -70,7 +103,6 @@ def test_oversized_image():
     assert response.json()["detail"] == "Image exceeds the 10 MB limit"
 
 
-
 def test_unsupported_format():
 
     image = Image.new("RGB", (224, 224))
@@ -90,7 +122,6 @@ def test_unsupported_format():
     assert response.json()["detail"] == "Unsupported image format"
 
 
-
 def test_missing_image():
 
     response = client.post("/predict")
@@ -98,9 +129,9 @@ def test_missing_image():
     assert response.status_code == 422
 
 
-def test_valid_png():
+def test_valid_png(mock_prediction_service):
 
-    image = Image.new("RGB", (224, 224))
+    image = Image.new("RGBA", (224, 224))
 
     buffer = BytesIO()
     image.save(buffer, format="PNG")
@@ -114,8 +145,7 @@ def test_valid_png():
     )
 
     assert response.status_code == 200
-    assert response.json()["mode"] == "RGB"
-
+    assert response.json()["grade"] == 2
 
 
 def test_corrupted_image():
@@ -138,8 +168,6 @@ def test_corrupted_image():
     assert response.json()["detail"] == "Invalid or corrupted image"
 
 
-
-
 def test_excessive_dimensions():
 
     image = Image.new("RGB", (5000, 5000))
@@ -157,8 +185,3 @@ def test_excessive_dimensions():
 
     assert response.status_code == 413
     assert response.json()["detail"] == "Image dimensions are too large"
-
-
-
-
-

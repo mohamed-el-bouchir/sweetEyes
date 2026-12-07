@@ -1,14 +1,14 @@
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 
 # Dependencies
-node_modules
+node_modules/
 
 # Build output
-dist
-dist-ssr
+dist/
+dist-ssr/
 *.local
 
 # Environment files
@@ -16,8 +16,29 @@ dist-ssr
 .env.local
 .env.*.local
 
-# Editor directories
+# Editor & OS
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+
+# Pretrained AI model artifacts
+/backend/models/*.keras
+/backend/models/*.h5
+/backend/models/*.pth
+/backend/models/*.pt
+/backend/models/*.onnx
+/backend/models/*.part
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.mypy_cache/

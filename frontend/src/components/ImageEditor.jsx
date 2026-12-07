@@ -10,10 +10,9 @@ import {
 } from 'lucide-react';
 import styles from './ImageEditor.module.css';
 
-const ASPECT_OPTIONS = [
-  { id: '1:1', label: '1:1 (224x224)', value: 1 },
-  { id: '4:3', label: '4:3', value: 4 / 3 },
-  { id: '16:9', label: '16:9', value: 16 / 9 },
+const PADDING_OPTIONS = [
+  { id: 'black', label: 'Noir', swatchClass: styles.swatchBlack },
+  { id: 'white', label: 'Blanc', swatchClass: styles.swatchWhite },
 ];
 
 export default function ImageEditor({
@@ -22,14 +21,14 @@ export default function ImageEditor({
   crop,
   zoom,
   rotation,
-  aspect,
+  paddingColor,
   isAnalyzing,
   fileError,
   onFileSelected,
   onCropChange,
   onZoomChange,
   onRotationChange,
-  onAspectChange,
+  onPaddingColorChange,
   onCropComplete,
   onResetEdits,
   onAnalyze,
@@ -77,11 +76,13 @@ export default function ImageEditor({
     onRotationChange((prev) => (prev + 90) % 360);
   };
 
+  const stageBackground = paddingColor === 'white' ? '#ffffff' : '#000000';
+
   return (
     <section className={styles.wrapper} aria-labelledby="editor-heading">
       <div className={styles.headerRow}>
         <h2 id="editor-heading" className={styles.sectionTitle}>
-          1. Préparation de l&apos;image
+          1. Préparation de l&apos;image (224 x 224)
         </h2>
         {fileName && (
           <span className={styles.fileMeta} aria-label="Fichier sélectionné">
@@ -119,7 +120,8 @@ export default function ImageEditor({
           </span>
           <p className={styles.dropzoneText}>
             Sélectionnez ou déposez une image du fond d&apos;œil (JPEG, PNG ou
-            WebP) pour la recadrer, l&apos;orienter et l&apos;analyser.
+            WebP) pour la recadrer au format 224 x 224, l&apos;orienter et
+            l&apos;analyser.
           </p>
           <button
             type="button"
@@ -135,17 +137,23 @@ export default function ImageEditor({
           <div
             className={styles.stage}
             role="region"
-            aria-label="Éditeur interactif de recadrage du fond d'œil"
+            aria-label="Éditeur interactif de recadrage du fond d'œil 224 par 224"
           >
             <Cropper
               image={imageSrc}
               crop={crop}
               zoom={zoom}
+              minZoom={0.4}
+              maxZoom={3}
               rotation={rotation}
-              aspect={aspect}
+              aspect={1}
+              restrictPosition={false}
               onCropChange={onCropChange}
               onZoomChange={onZoomChange}
               onCropComplete={onCropComplete}
+              style={{
+                containerStyle: { backgroundColor: stageBackground },
+              }}
             />
           </div>
 
@@ -179,23 +187,29 @@ export default function ImageEditor({
             </div>
 
             <div className={styles.controlGroup}>
-              <span className={styles.controlLabel}>Format de recadrage</span>
+              <span className={styles.controlLabel}>
+                Couleur de marge (padding)
+              </span>
               <div
                 className={styles.buttonRow}
                 role="group"
-                aria-label="Format de recadrage"
+                aria-label="Couleur de marge"
               >
-                {ASPECT_OPTIONS.map((opt) => (
+                {PADDING_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
                     className={`${styles.toolButton} ${
-                      aspect === opt.value ? styles.toolButtonActive : ''
+                      paddingColor === opt.id ? styles.toolButtonActive : ''
                     }`}
-                    onClick={() => onAspectChange(opt.value)}
+                    onClick={() => onPaddingColorChange(opt.id)}
                     disabled={isAnalyzing}
-                    aria-pressed={aspect === opt.value}
+                    aria-pressed={paddingColor === opt.id}
                   >
+                    <span
+                      className={`${styles.colorSwatch} ${opt.swatchClass}`}
+                      aria-hidden="true"
+                    />
                     {opt.label}
                   </button>
                 ))}
@@ -204,14 +218,14 @@ export default function ImageEditor({
 
             <div className={styles.controlGroup}>
               <label htmlFor={zoomInputId} className={styles.controlLabel}>
-                Zoom ({zoom.toFixed(1)}x)
+                Zoom ({zoom.toFixed(2)}x)
               </label>
               <input
                 id={zoomInputId}
                 type="range"
-                min={1}
+                min={0.4}
                 max={3}
-                step={0.1}
+                step={0.05}
                 value={zoom}
                 onChange={(e) => onZoomChange(Number(e.target.value))}
                 disabled={isAnalyzing}

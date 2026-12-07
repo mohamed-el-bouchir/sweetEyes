@@ -15,7 +15,7 @@ export default function AnalyzePage() {
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
-  const [aspect, setAspect] = useState(1);
+  const [paddingColor, setPaddingColor] = useState('black');
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -67,7 +67,7 @@ export default function AnalyzePage() {
     setCrop({ x: 0, y: 0 });
     setZoom(1);
     setRotation(0);
-    setAspect(1);
+    setPaddingColor('black');
     setAnalysisError('');
   };
 
@@ -84,10 +84,12 @@ export default function AnalyzePage() {
     setResult(null);
 
     try {
+      const paddingHex = paddingColor === 'white' ? '#ffffff' : '#000000';
       const processedBlob = await getCroppedRotatedBlob(
         imageSrc,
         croppedAreaPixels,
-        rotation
+        rotation,
+        paddingHex
       );
       const prediction = await predictRetinopathy(
         processedBlob,
@@ -126,14 +128,14 @@ export default function AnalyzePage() {
         crop={crop}
         zoom={zoom}
         rotation={rotation}
-        aspect={aspect}
+        paddingColor={paddingColor}
         isAnalyzing={isAnalyzing}
         fileError={fileError}
         onFileSelected={handleFileSelected}
         onCropChange={setCrop}
         onZoomChange={setZoom}
         onRotationChange={setRotation}
-        onAspectChange={setAspect}
+        onPaddingColorChange={setPaddingColor}
         onCropComplete={handleCropComplete}
         onResetEdits={handleResetEdits}
         onAnalyze={handleAnalyze}

@@ -1,3 +1,5 @@
+const OUTPUT_SIZE = 224;
+
 /**
  * Charge un élément Image depuis une URL ou une object URL.
  * @param {string} url
@@ -30,17 +32,20 @@ function getRotatedBoundingBox(width, height, rotation) {
 }
 
 /**
- * Applique la rotation et les coordonnées de recadrage en pixels et renvoie un Blob JPEG.
+ * Applique la rotation, le recadrage carré (avec marge/padding si la zone dépasse
+ * l'image) et redimensionne à 224x224 px avant export en Blob JPEG.
  *
  * @param {string} imageSrc - URL source.
  * @param {{ x: number, y: number, width: number, height: number }} pixelCrop - Zone de recadrage en pixels.
- * @param {number} rotation - Rotation en degrés (0, 90, 180, 270).
+ * @param {number} [rotation=0] - Rotation en degrés (0, 90, 180, 270).
+ * @param {string} [paddingHex='#000000'] - Couleur de remplissage pour le padding (#000000 ou #ffffff).
  * @returns {Promise<Blob>}
  */
 export async function getCroppedRotatedBlob(
   imageSrc,
   pixelCrop,
-  rotation = 0
+  rotation = 0,
+  paddingHex = '#000000'
 ) {
   const image = await loadImage(imageSrc);
   const canvas = document.createElement('canvas');
@@ -65,8 +70,10 @@ export async function getCroppedRotatedBlob(
   ctx.translate(-image.width / 2, -image.height / 2);
   ctx.drawImage(image, 0, 0);
 
-  const cropWidth = Math.max(1, Math.round(pixelCrop.width));
-  const cropHeight = Math.max(1, Math.round(pixelCrop.height));
+  const srcX = Math.round(pixelCrop.x);
+  const srcY = Math.round(pixelCrop.y);
+  const srcW = Math.max(1, Math.round(pixelCrop.width));
+  const srcH = Math.max(1, Math.round(pixelCrop.height));
 
   const croppedCanvas = document.createElement('canvas');
   const croppedCtx = croppedCanvas.getContext('2d');
@@ -75,20 +82,33 @@ export async function getCroppedRotatedBlob(
     throw new Error('Le contexte Canvas 2D est indisponible dans ce navigateur.');
   }
 
-  croppedCanvas.width = cropWidth;
-  croppedCanvas.height = cropHeight;
+  croppedCanvas.width = OUTPUT_SIZE;
+  croppedCanvas.height = OUTPUT_SIZE;
+  croppedCtx.imageSmoothingEnabled = true;
+  croppedCtx.imageSmoothingQuality = 'high';
 
-  croppedCtx.drawImage(
-    canvas,
-    Math.round(pixelCrop.x),
-    Math.round(pixelCrop.y),
-    cropWidth,
-    cropHeight,
-    0,
-    0,
-    cropWidth,
-    cropHeight
-  );
+  // Remplir le fond avec la couleur de padding choisie
+  croppedCtx.fillStyle = paddingHex;
+  croppedCtx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+
+  // Calculer l'intersection entre la zone de recadrage et l'image pivotée
+  const ix1 = Math.max(0, srcX);
+  const iy1 = Math.max(0, srcY);
+  const ix2 = Math.min(canvas.width, srcX + srcW);
+  const iy2 = Math.min(canvas.height, srcY + srcH);
+
+  if (ix2 > ix1 && iy2 > iy1) {
+    const iw = ix2 - ix1;
+    const ih = iy2 - iy1;
+    const scaleX = OUTPUT_SIZE / srcW;
+    const scaleY = OUTPUT_SIZE / srcH;
+    const dx = (ix1 - srcX) * scaleX;
+    const dy = (iy1 - srcY) * scaleY;
+    const dw = iw * scaleX;
+    const dh = ih * scaleY;
+
+    croppedCtx.drawImage(canvas, ix1, iy1, iw, ih, dx, dy, dw, dh);
+  }
 
   return new Promise((resolve, reject) => {
     croppedCanvas.toBlob(

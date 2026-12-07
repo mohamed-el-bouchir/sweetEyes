@@ -13,8 +13,16 @@ export const ENDPOINTS = {
 };
 
 export const MODEL_INFO = {
-  name: 'EfficientNet-B0',
-  inputShape: '224 x 224 x 3 RVB',
-  outputClasses: 'Softmax 5 classes (Stades 0 à 4)',
-  dataset: 'APTOS-2019 Blindness Detection',
+  name: 'EfficientNetB0 (fine-tuned)',
+  architecture: 'EfficientNetB0 (ImageNet) + Dropout(0.3) + Dense(5, softmax)',
+  inputShape: '224 x 224 x 3 RVB (preprocess_input)',
+  outputClasses: 'ICDRSS 5 classes (Stades 0 à 4)',
+  training: 'Transfer learning 2 phases (20 dernières couches, lr=1e-5)',
+  dataset: 'APTOS 2019 Blindness Detection (3 662 images, 70/15/15)',
+  metrics: {
+    qwk: '0.7987',
+    grade3Recall: '0.690',
+    grade0Recall: '0.952',
+    grade4Recall: '0.455',
+  },
 };

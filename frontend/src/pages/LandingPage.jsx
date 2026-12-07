@@ -15,19 +15,18 @@ export default function LandingPage() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-heading">
         <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>
-            Aide au dépistage ophtalmologique
-          </span>
+          <span className={styles.eyebrow}>Triage de dépistage rétinien</span>
 
           <h1 id="hero-heading" className={styles.heroTitle}>
             Évaluation de la rétinopathie diabétique avec Sweet Eyes
           </h1>
 
           <p className={styles.heroLead}>
-            Sweet Eyes permet de préparer des photographies du fond d&apos;œil et
-            d&apos;obtenir une classification automatisée en 5 stades de
-            sévérité de la rétinopathie diabétique grâce à un modèle pré-entraîné{' '}
-            <strong>{MODEL_INFO.name}</strong>.
+            Sweet Eyes aide les cliniciens à prioriser la file de relecture en
+            préparant les photographies du fond d&apos;œil et en estimant le
+            stade ICDRSS (0 à 4) grâce à un modèle{' '}
+            <strong>{MODEL_INFO.name}</strong> entraîné par apprentissage par
+            transfert en deux phases.
           </p>
 
           <div className={styles.actions}>
@@ -40,7 +39,7 @@ export default function LandingPage() {
 
         <aside className={styles.scalePanel} aria-labelledby="scale-heading">
           <h2 id="scale-heading" className={styles.scaleTitle}>
-            Échelle de sévérité (5 classes)
+            Échelle ICDRSS (5 classes)
           </h2>
           <ul className={styles.gradeList}>
             {Object.values(DR_GRADES).map((item) => (
@@ -62,12 +61,13 @@ export default function LandingPage() {
       <div className={styles.editorialGrid}>
         <section className={styles.section} aria-labelledby="how-to-heading">
           <h2 id="how-to-heading" className={styles.sectionTitle}>
-            Fonctionnement de l&apos;outil
+            Fonctionnement du triage
           </h2>
           <p className={styles.sectionIntro}>
             La rétinopathie diabétique est une complication microvasculaire du
-            diabète dont le dépistage précoce par examen du fond d&apos;œil est
-            essentiel pour prévenir la perte de vision.
+            diabète. Ce système signale les dossiers selon l&apos;urgence
+            d&apos;orientation et le délai de suivi, toujours sous contrôle
+            médical.
           </p>
           <ol className={styles.stepList}>
             <li className={styles.stepItem}>
@@ -80,16 +80,17 @@ export default function LandingPage() {
             <li className={styles.stepItem}>
               <span className={styles.stepIndex}>02</span>
               <span className={styles.stepBody}>
-                <strong>Recadrer et orienter :</strong> Ajustez la zone
-                d&apos;intérêt et effectuez une rotation par pas de 90 degrés.
+                <strong>Recadrer en 224 x 224 et orienter :</strong> Ajustez la
+                zone d&apos;intérêt avec marge noire ou blanche et pivotez par
+                pas de 90 degrés.
               </span>
             </li>
             <li className={styles.stepItem}>
               <span className={styles.stepIndex}>03</span>
               <span className={styles.stepBody}>
-                <strong>Lancer l&apos;analyse :</strong> Soumettez l&apos;image
-                préparée pour consulter le stade prédit (0 à 4) et le score de
-                confiance.
+                <strong>Lancer le triage :</strong> Soumettez l&apos;image
+                préparée pour consulter le stade ICDRSS prédit (0 à 4) et le
+                score de confiance.
               </span>
             </li>
           </ol>
@@ -97,32 +98,41 @@ export default function LandingPage() {
 
         <section className={styles.section} aria-labelledby="model-info-heading">
           <h2 id="model-info-heading" className={styles.sectionTitle}>
-            Spécifications du modèle
+            Spécifications et validation
           </h2>
           <p className={styles.sectionIntro}>
-            Paramètres d&apos;inférence pour l&apos;analyse standardisée
-            d&apos;images du fond d&apos;œil :
+            Modèle Phase 2 sélectionné pour son rappel élevé sur le stade 3
+            sévère ({MODEL_INFO.metrics.grade3Recall} contre 0.586 en Phase 1) :
           </p>
           <table className={styles.specTable}>
             <caption className="visually-hidden">
-              Spécifications du modèle EfficientNet-B0
+              Spécifications du modèle EfficientNetB0 fine-tuned
             </caption>
             <tbody>
               <tr>
                 <th scope="row">Architecture</th>
-                <td>{MODEL_INFO.name}</td>
+                <td>{MODEL_INFO.architecture}</td>
               </tr>
               <tr>
-                <th scope="row">Tenseur d&apos;entrée</th>
+                <th scope="row">Entrée</th>
                 <td>{MODEL_INFO.inputShape}</td>
               </tr>
               <tr>
-                <th scope="row">Sortie</th>
-                <td>{MODEL_INFO.outputClasses}</td>
+                <th scope="row">Entraînement</th>
+                <td>{MODEL_INFO.training}</td>
               </tr>
               <tr>
-                <th scope="row">Jeu d&apos;entraînement</th>
+                <th scope="row">Données</th>
                 <td>{MODEL_INFO.dataset}</td>
+              </tr>
+              <tr>
+                <th scope="row">Validation (QWK)</th>
+                <td>
+                  QWK {MODEL_INFO.metrics.qwk} | Rappel S0 :{' '}
+                  {MODEL_INFO.metrics.grade0Recall}, S3 :{' '}
+                  {MODEL_INFO.metrics.grade3Recall}, S4 :{' '}
+                  {MODEL_INFO.metrics.grade4Recall}
+                </td>
               </tr>
             </tbody>
           </table>

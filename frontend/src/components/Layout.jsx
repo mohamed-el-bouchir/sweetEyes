@@ -69,11 +69,10 @@ export default function Layout({ children }) {
 
       <footer className={styles.footer}>
         <span>
-          Sweet Eyes | {MODEL_INFO.name} ({MODEL_INFO.inputShape},{' '}
-          {MODEL_INFO.dataset})
+          Sweet Eyes | {MODEL_INFO.name} ({MODEL_INFO.outputClasses})
         </span>
         <span>
-          Prototype de recherche. Non validé pour le diagnostic clinique.
+          Assistant de triage rétinien. Ne remplace pas un diagnostic clinique.
         </span>
       </footer>
     </div>

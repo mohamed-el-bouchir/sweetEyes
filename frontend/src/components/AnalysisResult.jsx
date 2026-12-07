@@ -50,7 +50,7 @@ export default function AnalysisResult({ isLoading, error, result }) {
         <div className={styles.loadingBox} role="status" aria-live="polite">
           <span className={styles.spinner} aria-hidden="true" />
           <span>
-            Envoi de l&apos;image préparée vers le modèle EfficientNet-B0...
+            Envoi de l&apos;image préparée vers EfficientNetB0 (fine-tuned)...
           </span>
         </div>
       )}

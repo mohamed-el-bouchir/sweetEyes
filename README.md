@@ -2,7 +2,7 @@
 
 **Sweet Eyes** est une application d'imagerie médicale dédiée au dépistage et à l'évaluation de la rétinopathie diabétique à partir de photographies du fond d'œil, s'appuyant sur un modèle de classification **EfficientNet-B0** à 5 stades de sévérité.
 
-> **État du projet :** Les modules `frontend/` (application web React/Vite) et `backend/` (API FastAPI avec validation d'images, CORS et tests automatisés) sont présents dans ce dépôt. L'intégration du modèle d'inférence **EfficientNet-B0** est en cours.
+> **État du projet (Fin Sprint 1 — MVP opérationnel) :** Le parcours complet de bout en bout est fonctionnel : le module `frontend/` (React/Vite), l'API `backend/` (FastAPI) et le modèle pré-entraîné **Retinal Triage EfficientNet-B0** (TensorFlow/Keras) sont intégrés et validés (`25/25` tests automatisés `pytest`, `eslint` et `vite build` sans erreur).
 
 > **Avertissement clinique :** Sweet Eyes et son modèle EfficientNet-B0 sont conçus à des fins de recherche et d'aide à la décision. Ils ne sont **pas validés pour le diagnostic clinique** et ne remplacent en aucun cas l'avis d'un ophtalmologue ou d'un professionnel de santé qualifié.
 
@@ -10,14 +10,20 @@
 
 ```text
 sweetEyes/
-├── backend/           # API FastAPI (validation d'images, prédiction, tests pytest)
+├── backend/           # API FastAPI, intégration EfficientNet-B0, scripts IA & tests pytest
 │   ├── app/
+│   ├── models/        # Documentation modèle & empreinte SHA256 (poids .keras téléchargés localement)
+│   ├── scripts/       # Vérification d'environnement, inférence et évaluation IA
 │   └── tests/
 ├── frontend/          # Application web React (Vite)
-├── docs/              # Documentation technique (contrat d'API) et Scrum
+├── docs/              # Documentation technique (contrat d'API) et suivi Scrum
 │   ├── api_contract.md
-│   └── scrum/
-│       └── definition-of-done.md
+│   ├── scrum/
+│   │   └── definition-of-done.md
+│   └── sprint-1/
+│       ├── model-documentation.md
+│       ├── model-testing.md
+│       └── sprint-1-review.md
 ├── .gitignore
 └── README.md
 ```
@@ -55,11 +61,11 @@ sweetEyes/
 
 ## Installation et lancement
 
-### 1. Backend (FastAPI)
+### 1. Backend (FastAPI + Modèle IA)
 
 #### Prérequis
 
-- Python >= 3.10
+- Python `3.10` à `3.12` *(recommandé pour la compatibilité `tensorflow-cpu==2.21.0`)*
 
 #### Étapes
 
@@ -80,20 +86,28 @@ Activer l'environnement virtuel :
 source .venv/bin/activate
 ```
 
-Installer les dépendances et démarrer le serveur :
+Installer les dépendances (FastAPI + TensorFlow/Keras) :
 
 ```bash
 pip install -r requirements.txt
+```
+
+Télécharger les poids du modèle pré-entraîné (`efficientnetb0_finetuned_patched.keras`, ~23,4 Mo) dans `backend/models/` et vérifier son empreinte SHA-256 en suivant [`backend/models/README.md`](backend/models/README.md).
+
+Démarrer le serveur :
+
+```bash
 uvicorn app.main:app --reload
 ```
 
 - API : `http://localhost:8000`
 - Documentation interactive (Swagger UI) : `http://localhost:8000/docs`
 
-#### Lancer les tests backend
+#### Vérifier l'environnement et lancer les tests backend
 
 ```bash
 cd backend
+python scripts/check_environment.py
 python -m pytest -v
 ```
 
@@ -136,6 +150,8 @@ npm run build
 
 - **Contrat d'API (Frontend ↔ Backend)** : voir [`docs/api_contract.md`](docs/api_contract.md)
 - **Definition of Done (Scrum)** : voir [`docs/scrum/definition-of-done.md`](docs/scrum/definition-of-done.md)
+- **Bilan & validation Sprint 1** : voir [`docs/sprint-1/sprint-1-review.md`](docs/sprint-1/sprint-1-review.md)
+- **Modèle IA & tests Sprint 1** : voir [`docs/sprint-1/model-documentation.md`](docs/sprint-1/model-documentation.md) et [`docs/sprint-1/model-testing.md`](docs/sprint-1/model-testing.md)
 - **Détails backend** : voir [`backend/README.md`](backend/README.md)
 
 ## Contrat API FastAPI attendu (résumé)
